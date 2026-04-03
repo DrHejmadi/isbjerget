@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isbjerget — People's Doctor</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.7;
+        }
+        .container { max-width: 680px; margin: 0 auto; padding: 40px 24px; }
+        header {
+            text-align: center;
+            padding: 60px 24px 40px;
+            border-bottom: 1px solid #21262d;
+        }
+        header h1 { color: #f0f6fc; font-size: 28px; margin-bottom: 8px; }
+        header p { color: #8b949e; font-size: 15px; }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding: 20px;
+            border-bottom: 1px solid #21262d;
+        }
+        nav a {
+            color: #58a6ff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        nav a:hover { text-decoration: underline; }
+        h2 {
+            color: #f0f6fc;
+            font-size: 20px;
+            margin: 40px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #21262d;
+        }
+        h3 { color: #f0f6fc; font-size: 16px; margin: 24px 0 8px; }
+        p, li { font-size: 14px; margin-bottom: 12px; }
+        ul { padding-left: 20px; }
+        a { color: #58a6ff; }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #58a6ff;
+            border: 1px solid #30363d;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid #21262d;
+            color: #484f58;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="badge">People's Doctor</div>
+        <h1>Isbjerget</h1>
+        <p>IT-sikkerhedstjek for danske klinikker</p>
+    </header>
+
+    <nav>
+        <a href="#om">Om appen</a>
+        <a href="#privacy">Privatlivspolitik</a>
+        <a href="#support">Support</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="om">
+            <h2>Om Isbjerget</h2>
+            <p>Isbjerget er en gratis app fra People's Doctor, der hjælper læger og klinikejere med at forstå og evaluere sikkerheden i deres AI-infrastruktur.</p>
+            <p>Appen indeholder:</p>
+            <ul>
+                <li><strong>Isbjerg-visualisering</strong> — 9 lag af en sikker AI-platform forklaret i et sprog alle kan forstå</li>
+                <li><strong>IT-Sikkerhedstjek</strong> — en interaktiv quiz der vurderer jeres modenhedsniveau</li>
+                <li><strong>PDF-rapport</strong> — generer og del en professionel rapport med jeres score</li>
+                <li><strong>Face ID-beskyttelse</strong> — valgfri biometrisk lås til at beskytte fortrolige data</li>
+                <li><strong>Kontakt</strong> — book en demo direkte fra appen</li>
+            </ul>
+            <p>Appen kræver ingen login og fungerer 100% offline.</p>
+        </section>
+
+        <section id="privacy">
+            <h2>Privatlivspolitik</h2>
+            <p><em>Sidst opdateret: 3. april 2026</em></p>
+
+            <h3>Dataindsamling</h3>
+            <p>Isbjerget indsamler <strong>ingen persondata</strong>. Vi tracker ikke, logger ikke og sender ingen data til servere.</p>
+
+            <h3>Lokale data</h3>
+            <p>Quiz-resultater og kliniknavne gemmes udelukkende lokalt på din enhed via iOS' indbyggede UserDefaults. Disse data forlader aldrig din telefon eller tablet.</p>
+
+            <h3>Face ID</h3>
+            <p>Hvis du aktiverer Face ID-låsen, bruger appen iOS' biometriske autentificering. Biometriske data håndteres udelukkende af Apple og forlader aldrig din enhed. Isbjerget har ingen adgang til disse data.</p>
+
+            <h3>Tredjepartstjenester</h3>
+            <p>Appen bruger ingen tredjepartstjenester, analytics, reklamer eller trackers.</p>
+
+            <h3>Børn</h3>
+            <p>Appen er ikke rettet mod børn under 13 år.</p>
+
+            <h3>Kontakt vedrørende privatliv</h3>
+            <p>Har du spørgsmål om vores privatlivspolitik, kontakt os på <a href="mailto:hello@peoplesdoctor.com">hello@peoplesdoctor.com</a>.</p>
+        </section>
+
+        <section id="support">
+            <h2>Support</h2>
+
+            <h3>Ofte stillede spørgsmål</h3>
+
+            <h3>Hvad er Isbjerget?</h3>
+            <p>Isbjerget er et visuelt værktøj der forklarer de 9 lag i en sikker AI-infrastruktur — fra brugerflade til fysiske servere. Målgruppen er læger og klinikejere der vil forstå hvad der beskytter deres patientdata.</p>
+
+            <h3>Koster appen noget?</h3>
+            <p>Nej. Isbjerget er helt gratis og indeholder ingen køb eller abonnementer.</p>
+
+            <h3>Kræver appen internet?</h3>
+            <p>Nej. Alle funktioner — quiz, rapporter og isbjerg-visualiseringen — fungerer fuldt offline.</p>
+
+            <h3>Hvordan sletter jeg mine data?</h3>
+            <p>Dine quiz-resultater kan slettes ved at swipe til venstre på en rapport i "Rapport"-fanen, eller ved at afinstallere appen. Alle data slettes permanent.</p>
+
+            <h3>Kontakt support</h3>
+            <p>Har du brug for hjælp eller vil rapportere en fejl?</p>
+            <ul>
+                <li>Email: <a href="mailto:hello@peoplesdoctor.com">hello@peoplesdoctor.com</a></li>
+                <li>Telefon: <a href="tel:+4528916930">+45 28 91 69 30</a></li>
+                <li>Web: <a href="https://peoplesdoctor.com">peoplesdoctor.com</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 People's Doctor ApS — Suveræn AI-infrastruktur bygget i EU</p>
+    </footer>
+</body>
+</html>
