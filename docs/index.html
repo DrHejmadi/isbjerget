@@ -4,149 +4,481 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Isbjerget — People's Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --pd-navy: #26304F;
+            --pd-navy-deep: #1a2238;
+            --pd-accent: #5669A4;
+            --pd-accent-light: #7b8fc4;
+            --pd-bg: #f7f8fb;
+            --pd-white: #ffffff;
+            --pd-text: #2c3350;
+            --pd-text-light: #6b7394;
+            --pd-border: #e2e6f0;
+            --pd-green: #4caf82;
+            --pd-red: #d45a52;
+        }
+
+        html {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #0d1117;
-            color: #c9d1d9;
+            background: var(--pd-bg);
+            color: var(--pd-text);
             line-height: 1.7;
         }
-        .container { max-width: 680px; margin: 0 auto; padding: 40px 24px; }
-        header {
-            text-align: center;
-            padding: 60px 24px 40px;
-            border-bottom: 1px solid #21262d;
+
+        /* ===== HEADER ===== */
+        .site-header {
+            background: var(--pd-white);
+            border-bottom: 1px solid var(--pd-border);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        header h1 { color: #f0f6fc; font-size: 28px; margin-bottom: 8px; }
-        header p { color: #8b949e; font-size: 15px; }
-        nav {
+
+        .header-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--pd-navy);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            font-weight: 400;
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--pd-accent);
+        }
+
+        .header-btn {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--pd-white);
+            background: var(--pd-navy);
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .header-btn:hover { background: var(--pd-accent); }
+
+        /* ===== NAV ===== */
+        .page-nav {
+            background: var(--pd-white);
+            border-bottom: 1px solid var(--pd-border);
+            padding: 0 24px;
+        }
+
+        .page-nav ul {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            list-style: none;
+        }
+
+        .page-nav a {
+            display: block;
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--pd-text-light);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .page-nav a:hover, .page-nav a.active {
+            color: var(--pd-navy);
+            border-bottom-color: var(--pd-accent);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--pd-navy) 0%, var(--pd-navy-deep) 100%);
+            color: white;
+            text-align: center;
+            padding: 64px 24px 56px;
+        }
+
+        .hero-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(24px, 4vw, 32px);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            opacity: 0.7;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        /* ===== CONTENT ===== */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 48px 0;
+        }
+
+        section + section {
+            border-top: 1px solid var(--pd-border);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--pd-white);
+            border: 1px solid var(--pd-border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: var(--pd-white);
+            border: 1px solid var(--pd-border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .feature-card .icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(86, 105, 164, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--pd-navy);
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 12px;
+            color: var(--pd-text-light);
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--pd-navy);
+            margin-bottom: 8px;
+        }
+
+        h2 .accent { color: var(--pd-accent); font-weight: 400; }
+
+        h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--pd-navy);
+            margin: 28px 0 8px;
+        }
+
+        p { font-size: 14px; margin-bottom: 12px; color: var(--pd-text); }
+        .muted { color: var(--pd-text-light); }
+        .small { font-size: 12px; }
+
+        strong { color: var(--pd-navy); }
+
+        ul { padding-left: 0; list-style: none; }
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            background: var(--pd-green);
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l2 2 4-4' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-size: 12px;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-item {
+            border: 1px solid var(--pd-border);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            background: var(--pd-white);
+        }
+
+        .faq-q {
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--pd-navy);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 18px;
+            color: var(--pd-accent);
+            font-weight: 400;
+        }
+
+        .faq-item.open .faq-q::after { content: '-'; }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-a { max-height: 200px; }
+
+        .faq-a p {
+            padding: 0 20px 16px;
+            font-size: 13px;
+            color: var(--pd-text-light);
+        }
+
+        /* ===== CONTACT BAR ===== */
+        .contact-bar {
+            background: var(--pd-navy);
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .contact-bar h3 {
+            color: white;
+            margin: 0 0 4px;
+        }
+
+        .contact-bar p { color: rgba(255,255,255,0.6); margin-bottom: 16px; }
+
+        .contact-links {
             display: flex;
             justify-content: center;
             gap: 24px;
-            padding: 20px;
-            border-bottom: 1px solid #21262d;
+            flex-wrap: wrap;
         }
-        nav a {
-            color: #58a6ff;
+
+        .contact-links a {
+            color: white;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
+            opacity: 0.8;
+            transition: opacity 0.2s;
         }
-        nav a:hover { text-decoration: underline; }
-        h2 {
-            color: #f0f6fc;
-            font-size: 20px;
-            margin: 40px 0 16px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #21262d;
-        }
-        h3 { color: #f0f6fc; font-size: 16px; margin: 24px 0 8px; }
-        p, li { font-size: 14px; margin-bottom: 12px; }
-        ul { padding-left: 20px; }
-        a { color: #58a6ff; }
-        .badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #58a6ff;
-            border: 1px solid #30363d;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 16px;
-        }
+
+        .contact-links a:hover { opacity: 1; }
+
+        /* ===== FOOTER ===== */
         footer {
+            background: var(--pd-navy-deep);
+            color: rgba(255,255,255,0.4);
             text-align: center;
-            padding: 40px 24px;
-            border-top: 1px solid #21262d;
-            color: #484f58;
-            font-size: 12px;
+            padding: 24px;
+            font-size: 11px;
+        }
+
+        footer a { color: rgba(255,255,255,0.5); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .hero { padding: 48px 20px 40px; }
+            .card { padding: 20px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .page-nav ul { overflow-x: auto; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="badge">People's Doctor</div>
-        <h1>Isbjerget</h1>
-        <p>IT-sikkerhedstjek for danske klinikker</p>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="https://peoplesdoctor.com" class="logo">
+                PEOPLE'S<span>DOCTOR</span>
+            </a>
+            <a href="https://peoplesdoctor.com" class="header-btn">BOOK DEMO</a>
+        </div>
     </header>
 
-    <nav>
-        <a href="#om">Om appen</a>
-        <a href="#privacy">Privatlivspolitik</a>
-        <a href="#support">Support</a>
+    <nav class="page-nav">
+        <ul>
+            <li><a href="#om" class="active">Om appen</a></li>
+            <li><a href="#privacy">Privatlivspolitik</a></li>
+            <li><a href="#support">Support</a></li>
+        </ul>
     </nav>
+
+    <div class="hero">
+        <div class="hero-icon">&#x1F9CA;</div>
+        <h1>Isbjerget</h1>
+        <p>IT-sikkerhedstjek for danske klinikker</p>
+    </div>
 
     <div class="container">
 
         <section id="om">
-            <h2>Om Isbjerget</h2>
+            <h2>Om <span class="accent">Isbjerget</span></h2>
             <p>Isbjerget er en gratis app fra People's Doctor, der hjælper læger og klinikejere med at forstå og evaluere sikkerheden i deres AI-infrastruktur.</p>
-            <p>Appen indeholder:</p>
-            <ul>
-                <li><strong>Isbjerg-visualisering</strong> — 9 lag af en sikker AI-platform forklaret i et sprog alle kan forstå</li>
-                <li><strong>IT-Sikkerhedstjek</strong> — en interaktiv quiz der vurderer jeres modenhedsniveau</li>
-                <li><strong>PDF-rapport</strong> — generer og del en professionel rapport med jeres score</li>
-                <li><strong>Face ID-beskyttelse</strong> — valgfri biometrisk lås til at beskytte fortrolige data</li>
-                <li><strong>Kontakt</strong> — book en demo direkte fra appen</li>
-            </ul>
-            <p>Appen kræver ingen login og fungerer 100% offline.</p>
+
+            <div class="card-grid">
+                <div class="feature-card">
+                    <div class="icon">&#x1F9CA;</div>
+                    <h4>Isbjerg-visualisering</h4>
+                    <p>9 lag af sikker AI-infrastruktur forklaret visuelt</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">&#x1F6E1;</div>
+                    <h4>IT-Sikkerhedstjek</h4>
+                    <p>Interaktiv quiz der vurderer jeres modenhedsniveau</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">&#x1F4C4;</div>
+                    <h4>PDF-rapport</h4>
+                    <p>Generer og del en professionel sikkerhedsrapport</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">&#x1F512;</div>
+                    <h4>Face ID-lås</h4>
+                    <p>Biometrisk beskyttelse af fortrolige data</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 24px;">
+                <p class="small muted" style="margin-bottom: 0;">Appen kræver ingen login, indsamler ingen data og fungerer 100% offline. Tilgængelig gratis på App Store for iPhone og iPad.</p>
+            </div>
         </section>
 
         <section id="privacy">
-            <h2>Privatlivspolitik</h2>
-            <p><em>Sidst opdateret: 3. april 2026</em></p>
+            <h2>Privatlivs<span class="accent">politik</span></h2>
+            <p class="small muted">Sidst opdateret: 3. april 2026</p>
 
-            <h3>Dataindsamling</h3>
-            <p>Isbjerget indsamler <strong>ingen persondata</strong>. Vi tracker ikke, logger ikke og sender ingen data til servere.</p>
+            <div class="card">
+                <h3>Dataindsamling</h3>
+                <p>Isbjerget indsamler <strong>ingen persondata</strong>. Vi tracker ikke, logger ikke og sender ingen data til servere.</p>
 
-            <h3>Lokale data</h3>
-            <p>Quiz-resultater og kliniknavne gemmes udelukkende lokalt på din enhed via iOS' indbyggede UserDefaults. Disse data forlader aldrig din telefon eller tablet.</p>
+                <h3>Lokale data</h3>
+                <p>Quiz-resultater og kliniknavne gemmes udelukkende lokalt på din enhed via iOS' indbyggede lagring (UserDefaults). Disse data forlader aldrig din telefon eller tablet.</p>
 
-            <h3>Face ID</h3>
-            <p>Hvis du aktiverer Face ID-låsen, bruger appen iOS' biometriske autentificering. Biometriske data håndteres udelukkende af Apple og forlader aldrig din enhed. Isbjerget har ingen adgang til disse data.</p>
+                <h3>Face ID</h3>
+                <p>Appen kan beskyttes med Face ID. Biometriske data håndteres udelukkende af Apple og er aldrig tilgængelige for Isbjerget eller People's Doctor.</p>
 
-            <h3>Tredjepartstjenester</h3>
-            <p>Appen bruger ingen tredjepartstjenester, analytics, reklamer eller trackers.</p>
+                <h3>Tredjepartstjenester</h3>
+                <p>Appen bruger ingen tredjepartstjenester, analytics, reklamer eller trackers.</p>
 
-            <h3>Børn</h3>
-            <p>Appen er ikke rettet mod børn under 13 år.</p>
+                <h3>Børn</h3>
+                <p>Appen er ikke rettet mod børn under 13 år.</p>
 
-            <h3>Kontakt vedrørende privatliv</h3>
-            <p>Har du spørgsmål om vores privatlivspolitik, kontakt os på <a href="mailto:hello@peoplesdoctor.com">hello@peoplesdoctor.com</a>.</p>
+                <h3>Ændringer</h3>
+                <p>Vi kan opdatere denne politik ved nye versioner af appen. Den seneste version vil altid være tilgængelig på denne side.</p>
+            </div>
         </section>
 
         <section id="support">
             <h2>Support</h2>
 
-            <h3>Ofte stillede spørgsmål</h3>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Hvad er Isbjerget?</div>
+                <div class="faq-a"><p>Isbjerget er et visuelt værktøj der forklarer de 9 lag i en sikker AI-infrastruktur — fra brugerflade til fysiske servere. Designet til læger og klinikejere.</p></div>
+            </div>
 
-            <h3>Hvad er Isbjerget?</h3>
-            <p>Isbjerget er et visuelt værktøj der forklarer de 9 lag i en sikker AI-infrastruktur — fra brugerflade til fysiske servere. Målgruppen er læger og klinikejere der vil forstå hvad der beskytter deres patientdata.</p>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Koster appen noget?</div>
+                <div class="faq-a"><p>Nej. Isbjerget er helt gratis og indeholder ingen køb, abonnementer eller reklamer.</p></div>
+            </div>
 
-            <h3>Koster appen noget?</h3>
-            <p>Nej. Isbjerget er helt gratis og indeholder ingen køb eller abonnementer.</p>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Kræver appen internet?</div>
+                <div class="faq-a"><p>Nej. Alle funktioner — quiz, rapporter og isbjerg-visualiseringen — fungerer fuldt offline.</p></div>
+            </div>
 
-            <h3>Kræver appen internet?</h3>
-            <p>Nej. Alle funktioner — quiz, rapporter og isbjerg-visualiseringen — fungerer fuldt offline.</p>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Hvordan sletter jeg mine data?</div>
+                <div class="faq-a"><p>Swipe til venstre på en rapport i "Rapport"-fanen for at slette den. Afinstallering af appen sletter al data permanent.</p></div>
+            </div>
 
-            <h3>Hvordan sletter jeg mine data?</h3>
-            <p>Dine quiz-resultater kan slettes ved at swipe til venstre på en rapport i "Rapport"-fanen, eller ved at afinstallere appen. Alle data slettes permanent.</p>
-
-            <h3>Kontakt support</h3>
-            <p>Har du brug for hjælp eller vil rapportere en fejl?</p>
-            <ul>
-                <li>Email: <a href="mailto:hello@peoplesdoctor.com">hello@peoplesdoctor.com</a></li>
-                <li>Telefon: <a href="tel:+4528916930">+45 28 91 69 30</a></li>
-                <li>Web: <a href="https://peoplesdoctor.com">peoplesdoctor.com</a></li>
-            </ul>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Hvem står bag appen?</div>
+                <div class="faq-a"><p>Isbjerget er udviklet af People's Doctor ApS, Teglværksvej 2, 5600 Faaborg. CVR: 40930809.</p></div>
+            </div>
         </section>
     </div>
 
+    <div class="contact-bar">
+        <h3>Har du brug for hjælp?</h3>
+        <p>Vi er klar til at hjælpe dig</p>
+        <div class="contact-links">
+            <a href="mailto:support@peoplesdoctor.com">support@peoplesdoctor.com</a>
+            <a href="tel:+4552515025">+45 52 51 50 25</a>
+            <a href="https://peoplesdoctor.com">peoplesdoctor.com</a>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 People's Doctor ApS — Suveræn AI-infrastruktur bygget i EU</p>
+        <p>&copy; 2026 People's Doctor ApS &middot; Teglværksvej 2, 5600 Faaborg &middot; CVR: 40930809</p>
+        <p style="margin-top: 4px;"><a href="#privacy">Privatlivspolitik</a> &middot; <a href="#support">Support</a></p>
     </footer>
+
 </body>
 </html>
